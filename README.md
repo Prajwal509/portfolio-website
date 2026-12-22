@@ -7,9 +7,13 @@ A Next.js portfolio website for showcasing software engineering, AI, projects, e
 ```text
 portfolio-website/
 ├── app/
-│   ├── globals.css       # Global styles and Tailwind CSS import
-│   ├── layout.tsx        # Root layout, page metadata, and shared HTML shell
-│   └── page.tsx          # Main portfolio page, content data, and UI
+│   ├── content.ts        # All text, links, and data: edit this to update the site
+│   ├── page.tsx          # Page sections and layout
+│   ├── components/       # Navigation, career timeline, and queue-wait chart
+│   ├── images/           # Project screenshots
+│   ├── globals.css       # Colors, type styles, and Tailwind CSS import
+│   ├── layout.tsx        # Root layout, font, and page metadata
+│   └── icon.svg          # Browser tab icon
 ├── public/               # Static assets served from the site root
 ├── next.config.mjs       # Next.js configuration
 ├── postcss.config.mjs    # PostCSS and Tailwind CSS configuration

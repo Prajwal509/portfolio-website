@@ -1,17 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
+
+const title = "Prajwal Patil | Software & AI Engineer";
+const description =
+  "Software & AI Engineer with 3.5+ years building reliable backends, cloud platforms, and LLM-powered tools.";
+
 export const metadata: Metadata = {
-  title: "Prajwal Patil | Software & AI Engineer",
-  description:
-    "Software & AI Engineer building production-grade backends and agentic AI systems.",
-  openGraph: {
-    title: "Prajwal Patil | Software & AI Engineer",
-    description:
-      "Software & AI Engineer building production-grade backends and agentic AI systems.",
-    type: "website",
-  },
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#edf2fc" };
 
 export default function RootLayout({
   children,
@@ -19,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-slate-950">{children}</body>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body className="bg-white font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }

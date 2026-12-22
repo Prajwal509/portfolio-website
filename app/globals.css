@@ -1,6 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Header and footer: background, text, timeline bars, text on bars. */
+  --color-field: #edf2fc;
+  --color-on-field: #16171b;
+  --color-bar: #6a9bfb;
+  --color-on-bar: #16171b;
+  --color-ink: #16171b;
+  --color-soft: #4a4d57;
+  --color-rule: #d5d7dd;
+  --color-mist: #f1f2f4;
+  --color-track: #2b63e3;
+  --color-baseline: #6f727b;
+}
+
 html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-track);
+  outline-offset: 3px;
+}
+
+/* Archivo's width axis: wide for display type, normal for reading. */
+@utility wide {
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .career-bar {
+    transform-origin: left;
+    animation: depart 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--row) * 70ms);
+  }
+
+  @keyframes depart {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }
